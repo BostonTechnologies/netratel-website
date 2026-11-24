@@ -3,17 +3,17 @@ title: Enrol and manage clients
 description: Install a native client, confirm its connection and keep each computer identifiable.
 ---
 
-Enrol each computer into a tenant before running work on it. NetRatel v0.1.3 provides native clients for Windows x64, Linux x64 and macOS Apple Silicon.
+Enrol each computer into a tenant before running work on it. NetRatel provides native clients for Windows x64, Linux x64 and macOS Apple Silicon. Check the [platform requirements](/docs/getting-started/requirements/) before choosing a package.
 
 ## Install your first client
 
 You need an administrator account, a configured public Web URL and Gateway URL, and a verified client pack imported into your instance.
 
-1. Open **Agent Installers & Updates** at `/clients/mgmt`, select the target tenant and open **Packages**.
+1. Open **Fleet → Install & Update** at `/clients/mgmt`, select the target tenant and open **Packages**.
 2. Select the matching operating system and approved client version.
 3. Choose **Generate script**. Review the tenant, public endpoints, expiry and permitted enrolments.
 4. Copy the generated command or download and inspect its script. Run it on the target computer, using an elevated PowerShell session for a Windows service or root for Linux/macOS service installation.
-5. Open **Estate Management → Clients**. Confirm the expected hostname, tenant, version and online state.
+5. Open **Fleet → Clients**. Confirm the expected hostname, tenant, version and online state.
 
 The generated command contains a private installation link. Its script and endpoints are fixed when created; generate a new link after changing the package or public URLs.
 
@@ -38,4 +38,4 @@ On **Clients**, choose **Edit client** to set a friendly name and tags. Use a na
 
 Next: [read client telemetry](/docs/guides/inventory/), [inspect installed software](/docs/guides/software-inventory/) or [manage updates](/docs/guides/updates/).
 
-[v0.1.3 client reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/client/CLIENT.md)
+[Native client reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/client/CLIENT.md)

@@ -11,7 +11,7 @@ New HTTP credentials created through the [browser wizard](/docs/integrations/cre
 
 Open **Admin → MCP Policies** at `/admin/operator-policies`. Your account needs current `mcp.policy.admin` authority. An interactive instance administrator can manage policies without an existing delegated MCP parent policy. Scoped callers still need administration authority within their existing environment, target and operation bounds. Exact previews, confirmations and audit records apply to both paths.
 
-For OIDC sign-in on v0.1.3, an additional route scope check can return HTTP 403 even when the account reports instance-administrator access. See [the OIDC access check and tracked correction](/docs/identity/oidc/#mcp-policies-returns-403-despite-administrator-access). This browser-session problem is separate from the bounds on a connected MCP credential.
+Local and OIDC browser users open this workspace through their application authority. A browser administrator doesn't need a separate MCP-consumer scope. If access is denied, check the [OIDC account's effective permissions and scope](/docs/identity/oidc/#mcp-policies-returns-403-despite-administrator-access). Connected MCP credentials retain their own delegation bounds.
 
 The default list shows active base policies, grouped by integration and tenant. Expand a base to see its child exceptions. Search by policy, principal, tenant, client, tag or operation; use **Lifecycle** to include inactive history.
 
@@ -55,4 +55,4 @@ Batch deletion previews the selected count and impact, then reports each result 
 
 For older installations, **Consolidate legacy integration policies** can group eligible rules under a base while preserving their existing bounds. It does not convert narrow rules into unrestricted access.
 
-[Policy reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/mcp-http/authentication.md#bounded-operator-policies-in-the-web-ui)
+[Policy reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/mcp-http/authentication.md#bounded-operator-policies-in-the-web-ui)

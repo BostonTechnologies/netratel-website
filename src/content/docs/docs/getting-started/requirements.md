@@ -1,6 +1,6 @@
 ---
 title: Requirements
-description: Check the supported server, client and operator-tool platforms for NetRatel v0.1.3.
+description: Check the supported server, client and operator-tool platforms for NetRatel.
 ---
 
 Run the server on a Linux x64 host with Docker Engine, Docker Compose v2 and persistent storage. Use the published Compose bundle for the first installation.
@@ -19,7 +19,7 @@ Run the server on a Linux x64 host with Docker Engine, Docker Compose v2 and per
 
 The external PostgreSQL overlay uses Compose's `!reset` syntax. If `docker compose config --quiet` rejects that tag, update the Compose v2 plugin before deploying it.
 
-There is no published minimum CPU or RAM sizing profile for v0.1.3. Size the host for the database, number of connected clients and workload you intend to run, and monitor it as you add clients.
+Size the host for the database, number of connected clients and workload you intend to run. Monitor resource use as you add clients.
 
 The local evaluation binds Web to `127.0.0.1:8080`. For clients on other computers, provide a public HTTPS origin, a trusted certificate and an ingress that supports native HTTP/2 streams. The [included HTTPS overlay](/docs/deployment/public-https/) routes the Web console and native gateway on one hostname.
 
@@ -27,11 +27,14 @@ The local evaluation binds Web to `127.0.0.1:8080`. For clients on other compute
 
 | Native Client | Published target | Service installation |
 | --- | --- | --- |
-| Linux | x64 | Root access and systemd |
+| Linux with glibc | x64 | Root access and systemd |
+| Alpine Linux with musl | x64 | Manual archive installation and foreground operation |
 | Windows | x64 | Elevated PowerShell for the Windows service |
 | macOS | Apple Silicon / arm64 | Root access for the launchd daemon |
 
 Native Client archives are self-contained. They do not need a separately installed .NET runtime. Scripts still need their selected interpreter: PowerShell scripts on Linux or macOS require `pwsh` to be installed on that client.
+
+The Alpine archive needs its listed system libraries and Bash. Follow the [Alpine client instructions](https://github.com/BostonTechnologies/netratel/blob/main/docs/client/CLIENT.md#alpine-x86-64-client-archive) for prerequisites, enrollment and manual updates. OpenRC installation and service-managed updates aren't part of that archive workflow.
 
 ## Operator tools
 
@@ -50,4 +53,4 @@ Choose [Local](/docs/identity/local/) for email and password, [OIDC](/docs/ident
 
 [Deploy your first instance](/docs/getting-started/quickstart/), or [compare deployment scenarios](/docs/deployment/overview/).
 
-Install Docker using the [official Docker Engine instructions](https://docs.docker.com/engine/install/) for your distribution. Download product assets from the [v0.1.3 release](https://github.com/BostonTechnologies/netratel/releases/tag/v0.1.3).
+Install Docker using the [official Docker Engine instructions](https://docs.docker.com/engine/install/) for your distribution. Download product assets from the [latest stable release](https://github.com/BostonTechnologies/netratel/releases/latest).

@@ -1,0 +1,50 @@
+<script>
+  import { fetchStableRelease, releaseAsset, LATEST_RELEASE_URL } from '../lib/releases.mjs';
+
+  const assetLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-release-asset]'));
+  const fallbackLabels = new Map(assetLinks.map((link) => [link, link.querySelector('[data-download-label]')?.textContent]));
+
+  function resetRelease() {
+    document.querySelectorAll<HTMLAnchorElement>('[data-latest-release]').forEach((link) => {
+      link.href = LATEST_RELEASE_URL;
+    });
+    const label = document.querySelector('[data-release-version]');
+    if (label) label.textContent = 'Latest stable release';
+    const caption = document.querySelector('[data-release-caption]');
+    if (caption) caption.textContent = 'View on GitHub';
+    assetLinks.forEach((link) => {
+      link.href = LATEST_RELEASE_URL;
+      const text = link.querySelector('[data-download-label]');
+      if (text) text.textContent = fallbackLabels.get(link) || 'View on GitHub';
+    });
+  }
+
+  async function updateRelease() {
+    resetRelease();
+    try {
+      const release = await fetchStableRelease();
+      document.querySelectorAll<HTMLAnchorElement>('[data-latest-release]').forEach((link) => {
+        link.href = release.url;
+      });
+      const label = document.querySelector('[data-release-version]');
+      if (label) label.textContent = `${release.tag} is here`;
+      const caption = document.querySelector('[data-release-caption]');
+      if (caption) caption.textContent = 'Latest stable release';
+
+      assetLinks.forEach((link) => {
+        const download = releaseAsset(release, link.dataset.releaseAsset || '');
+        link.href = download || release.url;
+        if (download) {
+          const text = link.querySelector('[data-download-label]');
+          if (text) text.textContent = link.dataset.downloadLabel || 'Download';
+        }
+      });
+    } catch {
+      // The static links still open GitHub's latest stable release when the API
+      // is unreachable, rate limited, or returns an unexpected response.
+    }
+  }
+
+  updateRelease();
+  window.addEventListener('pageshow', (event) => { if (event.persisted) updateRelease(); });
+</script>

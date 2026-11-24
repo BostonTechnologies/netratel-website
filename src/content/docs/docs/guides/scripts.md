@@ -58,4 +58,4 @@ Refresh the preview for a later result, or use the full view for live logs.
 
 Scripts run under the native client's account. PowerShell requires an installed interpreter: `Auto` prefers `pwsh`, with Windows PowerShell as a Windows fallback. Linux and macOS PowerShell scripts require `pwsh`. NetRatel reports an unavailable interpreter as a task failure without stopping the client.
 
-[v0.1.3 task interface](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/src/NetRatel/NetRatel.Web/Components/Pages/Tasks/NewTask.razor) · [Interpreter behaviour](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/client/CLIENT.md#script-interpreters)
+[Task interface](https://github.com/BostonTechnologies/netratel/blob/main/src/NetRatel/NetRatel.Web/Components/Pages/Tasks/NewTask.razor) · [Interpreter behaviour](https://github.com/BostonTechnologies/netratel/blob/main/docs/client/CLIENT.md#script-interpreters)

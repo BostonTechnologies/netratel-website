@@ -3,15 +3,17 @@ title: Use the CLI
 description: Install the Linux CLI, connect a profile and inspect or operate a selected tenant.
 ---
 
-The NetRatel CLI provides structured commands for operators and automation. The v0.1.3 CLI archive targets Linux x64 and requires the .NET 10 runtime.
+The NetRatel CLI provides structured commands for operators and automation. The Linux x64 CLI archive requires the .NET 10 runtime.
 
 ## Install
 
-Download [netratel-cli-0.1.3-linux-x64.tar.gz](https://github.com/BostonTechnologies/netratel/releases/download/v0.1.3/netratel-cli-0.1.3-linux-x64.tar.gz) and [SHA256SUMS](https://github.com/BostonTechnologies/netratel/releases/download/v0.1.3/SHA256SUMS) into the same directory. From that directory:
+Choose the release that matches your server from [GitHub Releases](https://github.com/BostonTechnologies/netratel/releases). Download its `netratel-cli-<version>-linux-x64.tar.gz` archive and `SHA256SUMS` into an empty directory, keeping their original filenames. For a new installation, start with the [latest stable release](https://github.com/BostonTechnologies/netratel/releases/latest).
+
+From that directory, verify the checksum and extract the single CLI archive:
 
 ```sh
 sha256sum --ignore-missing --check SHA256SUMS
-tar -xzf netratel-cli-0.1.3-linux-x64.tar.gz
+tar -xzf netratel-cli-*-linux-x64.tar.gz
 export PATH="$PWD/netratel-cli-linux-x64:$PATH"
 netratel --help
 ```
@@ -68,4 +70,4 @@ Mutations use review and confirmation. Some groups repeat the reviewed request w
 
 Use `netratel setup --transport cli --profile NAME` for another connection. `netratel profile list` lists saved profiles; `netratel profile select NAME` prints the explicit selection to use. CLI, stdio MCP and HTTP MCP profiles have separate namespaces.
 
-[v0.1.3 CLI reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/integrations/CLI_AND_MCP.md) · [Configuration keys](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/integrations/configuration.md)
+[CLI reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/CLI_AND_MCP.md) · [Configuration keys](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/configuration.md)

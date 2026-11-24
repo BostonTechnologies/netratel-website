@@ -1,27 +1,32 @@
 ---
 title: Deploy your first instance
-description: Download the verified v0.1.3 Compose bundle, start NetRatel, and create your first administrator.
+description: Download a Compose bundle, verify it, start NetRatel and create your first administrator.
 ---
 
 Start a local-account installation with the published Docker images and bundled PostgreSQL. Run these commands in a **terminal on your Linux x64 Docker host**. Have Docker Compose v2, OpenSSL, `curl`, `tar` and `sha256sum` installed.
 
 ## 1. Download and verify
 
-Use a new directory for the release downloads:
+Create an empty directory for the downloads:
 
 ```bash
 mkdir netratel-downloads
 cd netratel-downloads
-curl -fLO https://github.com/BostonTechnologies/netratel/releases/download/v0.1.3/netratel-compose-0.1.3.tar.gz
-curl -fLO https://github.com/BostonTechnologies/netratel/releases/download/v0.1.3/SHA256SUMS
+```
+
+Open the [latest stable release](https://github.com/BostonTechnologies/netratel/releases/latest). Download its `netratel-compose-<version>.tar.gz` archive and `SHA256SUMS` into this directory, keeping their original filenames. On a remote host, copy each asset's download URL and use `curl -fLO` with that URL.
+
+Keep one Compose archive in the directory and use the checksum file from the same release. Verify it:
+
+```bash
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
-The checksum result for `netratel-compose-0.1.3.tar.gz` must be `OK`. Then extract the bundle:
+The Compose archive's checksum result must be `OK`. Then extract the bundle:
 
 ```bash
 mkdir ../netratel-instance
-tar -xzf netratel-compose-0.1.3.tar.gz -C ../netratel-instance
+tar -xzf netratel-compose-*.tar.gz -C ../netratel-instance
 cd ../netratel-instance
 umask 077
 cp .env.images.example .env

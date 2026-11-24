@@ -6,6 +6,8 @@ Help operators finish a task with NetRatel. Public documentation should be accur
 
 Read `src/version.json` and inspect the corresponding product tag. Search the existing website pages before adding another explanation. Use product source, configuration types, release artifacts and help output to resolve uncertain behavior.
 
+Keep product versions in that internal review record, not in feature descriptions, navigation, footers or download commands. The homepage release badge and download links resolve from GitHub automatically. Describe preview features as previews and state any unfinished operation directly. Preserve exact protocol, dependency and secret-version terms where they affect setup.
+
 Decide who the page is for and what they should accomplish. Someone installing the server needs a sequence and success checks. Someone looking up a flag needs exact syntax. Keep those reading tasks distinct.
 
 ## Choose the page shape

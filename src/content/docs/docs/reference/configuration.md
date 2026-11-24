@@ -40,8 +40,16 @@ NetRatelCLIENT__Gateway__Endpoint=https://grpc.example.com
 
 An existing enrolled identity is stored separately from these endpoint settings. Preserve it during updates.
 
+## Secret-provider settings
+
+Configure connections in **Fleet → Tenants → Edit Tenant → Secrets & credentials**. Before storing external-provider authentication outside Development, configure the API's [persistent key ring and wrapping certificate](/docs/integrations/secret-providers/local-encrypted-storage/#protect-the-api-key-ring).
+
+If you use the supplied Compose bundle, first read the [shared-key-ring deployment check](/docs/integrations/secret-providers/local-encrypted-storage/#check-which-services-share-the-keys). The Web service's certificate support determines whether that enrollment procedure applies to your deployment.
+
+The [Azure Key Vault guide](/docs/integrations/secret-providers/azure-key-vault/) covers the managed-identity allowlist. The [OpenBao](/docs/integrations/secret-providers/openbao/#allow-a-private-openbao-origin) and [Infisical](/docs/integrations/secret-providers/infisical/#private-self-hosted-origins) guides cover private HTTPS origins and certificate trust. Apply those deployment settings to every API replica. Connection details and the default provider belong to the tenant.
+
 ## Detailed settings
 
 Use [Local](/docs/identity/local/), [OIDC](/docs/identity/oidc/) and [Hybrid](/docs/identity/hybrid/) for login configuration. Use [HTTP MCP](/docs/integrations/http-mcp/) for its separate ingress, outbound and delegation settings, and [stdio MCP](/docs/integrations/stdio/) for local MCP profiles.
 
-[Complete v0.1.3 deployment configuration](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/deployment/CONFIGURATION.md)
+[Complete deployment configuration](https://github.com/BostonTechnologies/netratel/blob/main/docs/deployment/CONFIGURATION.md)

@@ -12,6 +12,7 @@ NetRatel exposes the same managed systems through several interfaces. Choose the
 | Connect an assistant over HTTPS | [HTTP MCP](/docs/integrations/http-mcp/) | Assistant → MCP service → NetRatel API |
 | Chat and investigate from NetRatel | [Netclaw](/docs/integrations/netclaw/) | NetRatel → your tenant's Netclaw daemon |
 | Turn alerts into incidents or run helpdesk automation | [RatelDesk](/docs/integrations/rateldesk/) | Paired systems with an explicit tenant mapping |
+| Supply protected inputs from a password vault | [Tenant secret providers](/docs/guides/secrets-and-credentials/) | NetRatel API → Local storage, Azure Key Vault, OpenBao or Infisical. Preview feature |
 
 The Web application and native clients work without the optional HTTP MCP service.
 
@@ -45,4 +46,4 @@ Authentication tells you which connection is in use. [Credential grants](/docs/i
 
 For actions that return a preview, review it before confirming. After submission, follow the returned task or operation ID until it reports an outcome; a queued response means work has been accepted, not completed.
 
-[CLI and interface reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/integrations/CLI_AND_MCP.md)
+[CLI and interface reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/CLI_AND_MCP.md)

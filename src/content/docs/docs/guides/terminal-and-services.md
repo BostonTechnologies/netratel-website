@@ -16,6 +16,10 @@ The available shells and terminal backend depend on the client platform and inst
 
 For repeatable work with a result you can revisit, use a [task or script](/docs/guides/scripts/) instead of an interactive shell.
 
+## Which account runs the terminal?
+
+A default terminal uses the client service account. A [saved credential profile](/docs/guides/secrets-and-credentials/#create-a-credential-profile) records an approved account and its secret references, but launching a terminal as that account and handing an open session to it aren't implemented. Supplying a protected secret input to a job also leaves its operating-system account unchanged.
+
 ## Inspect services
 
 Choose **Services** on a client card or row. Windows clients report Service Control Manager names, display names, state and start mode. Linux clients report systemd service units, including installed and loaded units. Other platforms report **Unsupported** for this inventory.
@@ -42,4 +46,4 @@ netratel services restart --tenant-id 7 --agent-id "$AGENT_ID" \
 
 After reviewing the response, repeat the same command with `--confirm`. Inspect `netratel services operation --tenant-id 7 --agent-id "$AGENT_ID" --operation-id "$OPERATION_ID"` for its outcome. Keep the same operation ID when checking that request.
 
-[v0.1.3 Services reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/operations/SERVICES.md) · [Service-control CLI](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/integrations/CLI_AND_MCP.md#service-investigation-and-control)
+[Services reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/operations/SERVICES.md) · [Service-control CLI](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/CLI_AND_MCP.md#service-investigation-and-control)

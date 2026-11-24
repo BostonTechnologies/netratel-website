@@ -7,7 +7,7 @@ Install the native Client on a computer you want to manage. Generate its install
 
 ## Before you begin
 
-Sign in as an operator with client-management access to the intended tenant. Have a supported Windows x64, Linux x64 or macOS arm64 computer and the permissions needed to install its service.
+Sign in as an operator with client-management access to the intended tenant. Have a supported Windows x64, Linux glibc x64 or macOS arm64 computer and the permissions needed to install its service. For Alpine Linux, follow the [manual archive workflow](/docs/getting-started/requirements/#managed-computers).
 
 Your instance needs reachable HTTPS addresses for both the console/API and native gateway. Finish [Public HTTPS](/docs/deployment/public-https/) if you started with the loopback quickstart.
 
@@ -26,13 +26,13 @@ Deployment-provided addresses appear locked in the editor. Change their source i
 
 ## 2. Import the client pack
 
-An instance administrator opens **Agent Installers & Updates**, reviews the GitHub release and imports its client pack. Select **v0.1.3** for this guide.
+An instance administrator opens **Fleet → Install & Update**, reviews the GitHub release and imports its client pack. Choose the release that matches the server.
 
 Import checks the pack's artifacts before making them available locally. Importing a pack and publishing it for automatic updates are separate actions. You only need the appropriate verified artifact available to generate your first installer.
 
 ## 3. Generate the installer
 
-Open **Agent Installers & Updates → Packages → Generate script**. Choose the tenant, runtime and available client version. Review the public addresses, installation options, expiry and enrollment-use limit, then generate the link.
+Open **Fleet → Install & Update → Packages → Generate script**. Choose the tenant, runtime and available client version. Review the public addresses, installation options, expiry and enrollment-use limit, then generate the link.
 
 The result lets you inspect the script, copy the installation command or download the script. Copy the actual command from your instance. It contains the protected link for this enrollment.
 

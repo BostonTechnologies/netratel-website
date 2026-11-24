@@ -3,7 +3,7 @@ title: Inspect installed software
 description: Find installed packages, compare versions across the estate and refresh a client's saved software inventory.
 ---
 
-Open **Estate Management → Software Inventory** at `/software-inventory/` to see installed software across an authorised tenant. For one computer, open **Software Inventory** from its card on `/clients`. Software collection is available on updated Windows and Linux clients; macOS software inventory is unsupported.
+Open **Fleet → Installed Software** at `/software-inventory/` to see installed software across an authorised tenant. For one computer, open **Software Inventory** from its card on `/clients`. Software collection is available on updated Windows and Linux clients; macOS software inventory is unsupported.
 
 You need `telemetry.read` to inspect inventory or export it, `client.manage` to request a collection, and `tenant.admin` to change the tenant schedule.
 
@@ -58,4 +58,4 @@ If receiving progress stalls, check the client connection and the reported scan 
 
 HTTP and stdio MCP expose `netratel_software` for tenant policy, client status and snapshots, installations, prevalence, change history and explicit refresh. Reads never start collection. Refresh and policy changes require the existing preview/confirmation flow and current delegated permissions. Web overview and device coverage also have tenant-scoped REST endpoints.
 
-[Connect HTTP MCP](/docs/integrations/http-mcp/) · [Understand operator policies](/docs/integrations/operator-policies/) · [Release-pinned inventory API and collection reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/client/software-inventory.md)
+[Connect HTTP MCP](/docs/integrations/http-mcp/) · [Understand operator policies](/docs/integrations/operator-policies/) · [Inventory API and collection reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/client/software-inventory.md)

@@ -1,8 +1,17 @@
 {
-  "documentedVersion": "0.1.3",
+  "documentedVersion": "0.1.6",
   "sourceRepo": "BostonTechnologies/netratel",
-  "sourceRef": "v0.1.3",
-  "sourceCommit": "01a874fe30efbb86d5073d808c710220fdfde7ca",
-  "lastReviewed": "2026-11-01",
-  "releaseUrl": "https://github.com/BostonTechnologies/netratel/releases/tag/v0.1.3"
+  "sourceRef": "v0.1.6",
+  "sourceCommit": "e46bdea5f3bfc217c5e1be270018ad910af9f46b",
+  "lastReviewed": "2026-11-24",
+  "releaseUrl": "https://github.com/BostonTechnologies/netratel/releases/tag/v0.1.6",
+  "purpose": "Internal source-review provenance. Public documentation is versionless. The homepage and downloads query GitHub at runtime.",
+  "previewSources": [
+    {
+      "topic": "Tenant secret providers, protected job inputs and saved credential profiles",
+      "sourceRef": "v0.1.7-beta.1",
+      "sourceCommit": "b8a3722fde83da9744c8f49a24230a827a43a226",
+      "status": "Preview. Saved-account execution and terminal handover are not implemented. Standard Compose shares an API/Web key ring, but Web does not configure certificate unwrapping. The enrollment guide excludes that deployment until a supported change is available."
+    }
+  ]
 }

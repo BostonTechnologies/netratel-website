@@ -32,10 +32,18 @@ For a mutation, review the exact target and inputs before confirming. The server
 
 File read, write and delete are distinct permissions. Computer-use view/control are also distinct from terminal access. Grant the specific workflow needed by the operator or integration.
 
+## Tenant secrets and account profiles
+
+The preview [tenant vault](/docs/guides/secrets-and-credentials/) separates metadata browsing, secret use, value management, deliberate reveal and provider administration. A successful metadata connection test doesn't grant or prove value-read access. Both the operator's NetRatel permissions and the upstream provider's permissions apply.
+
+Local values and saved provider authentication depend on the API key ring. External references retain the provider connection, locator, field and version policy. Protected job inputs reach compatible clients through the authenticated job stream and a private input pipe. They don't change the client's operating-system account. Saved-account execution remains separate from creating a credential profile.
+
 ## Preserve the instance's keys
 
 The Data Protection key ring protects stored application material. The native-agent signing key has a different purpose. Keep both with the matching database and bootstrap state in your [backup set](/docs/guides/backup-and-restore/).
 
+If the key ring uses a wrapping certificate, retain its private certificate, password and any previous certificates required for recovery. Follow the [key-ring enrollment and rotation guide](/docs/integrations/secret-providers/local-encrypted-storage/).
+
 Use HTTPS for public origins and explicitly configure trusted reverse proxies. Browser sessions, API credentials and enrolled-client credentials remain separate paths through the system.
 
-[v0.1.3 access model](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/operations/rbac.md) · [Deployment configuration](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/deployment/CONFIGURATION.md)
+[Access model](https://github.com/BostonTechnologies/netratel/blob/main/docs/operations/rbac.md) · [Deployment configuration](https://github.com/BostonTechnologies/netratel/blob/main/docs/deployment/CONFIGURATION.md)

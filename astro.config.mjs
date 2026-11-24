@@ -56,9 +56,17 @@ export default defineConfig({
         item('Manage clients', 'guides/clients'), item('Inventory & health', 'guides/inventory'),
         item('Software inventory', 'guides/software-inventory'),
         item('Scripts', 'guides/scripts'), item('Jobs & schedules', 'guides/jobs'),
+        item('High-availability jobs', 'guides/high-availability-jobs'),
         item('Terminals & services', 'guides/terminal-and-services'), item('Files & logs', 'guides/files-and-logs'),
         item('Monitoring', 'guides/monitoring'), item('Alert flows', 'guides/flows'), item('Notifications', 'guides/notifications'),
         item('Client updates', 'guides/updates'), item('Windows computer use', 'guides/computer-use'),
+      ] },
+      { label: 'Secrets & credentials', collapsed: true, items: [
+        item('Tenant secrets & credentials', 'guides/secrets-and-credentials'),
+        item('Local storage & key-ring setup', 'integrations/secret-providers/local-encrypted-storage'),
+        item('Azure Key Vault', 'integrations/secret-providers/azure-key-vault'),
+        item('OpenBao KV v2', 'integrations/secret-providers/openbao'),
+        item('Infisical', 'integrations/secret-providers/infisical'),
       ] },
       { label: 'Integrations & AI', collapsed: true, items: [
         item('Choose an integration', 'integrations/overview'), item('Integration credentials', 'integrations/credentials'),

@@ -13,7 +13,7 @@ Monitoring evaluates client evidence and keeps each alert's history. A rule can 
 4. Set the threshold, breach hold, recovery threshold and recovery hold. For disk rules, choose the unit explicitly.
 5. Review the target selection, add a published flow if needed, and save with a reason.
 
-Memory remains available in telemetry, but is not a rule type in v0.1.3. Discovering a service in inventory does not automatically monitor it; select it in a service rule.
+Memory is available in telemetry and retained history, but isn't a monitoring rule type. To monitor a service, select it in a service rule. Inventory discovery doesn't enable a watch automatically.
 
 ## Understand alert state
 
@@ -46,4 +46,4 @@ successful flow alone does not establish that a ticket was created.
 
 Reading or deleting an item under **Notifications** does not acknowledge or resolve its monitoring occurrence.
 
-[v0.1.3 monitoring reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/operations/MONITORING.md)
+[Monitoring reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/operations/MONITORING.md)

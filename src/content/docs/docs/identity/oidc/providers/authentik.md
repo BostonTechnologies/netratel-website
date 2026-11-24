@@ -56,14 +56,14 @@ Test the mapping with an administrator and an ordinary member. A custom mapping 
 
 For ordinary roles, create environment-specific groups such as `netratel-test-observers` or `netratel-test-tenant-operators` to record intended membership. Choose any of the ten [NetRatel catalog roles](/docs/identity/users-and-tenants/#choose-a-role) and a tenant or instance scope according to the [mapping plan](/docs/identity/oidc/providers/#what-a-group-to-role-mapping-needs).
 
-In v0.1.3, these group names do not automatically assign catalog roles. An authorized administrator must resolve each OIDC user's NetRatel principal and save the role/scope using the [assignment procedure](/docs/identity/oidc/#assign-application-roles-to-an-oidc-user). Review saved assignments when group membership changes; there is no automatic synchronization in this procedure.
+These group names don't automatically assign catalog roles. In **Admin → Access**, select the OIDC user by issuer and subject, then save the role and scope using the [assignment procedure](/docs/identity/oidc/#assign-application-roles-to-an-oidc-user). Review saved assignments when group membership changes. This procedure doesn't synchronize groups automatically.
 
-Do not emit `roles: ["Operator"]` or `groups: ["Operator"]` for ordinary operators: v0.1.3 treats that provider value as installation-wide authority. Use scoped application assignments for operational access. The dedicated `OIDC_ADMIN_GROUP_ID` mapping above is only for intended installation administrators.
+Do not emit `roles: ["Operator"]` or `groups: ["Operator"]` for ordinary operators. The API recognizes that existing provider mapping as installation-wide authority. Use scoped application assignments for operational access. The dedicated `OIDC_ADMIN_GROUP_ID` mapping above is only for intended installation administrators.
 
 ## Verify the result
 
 Apply [the shared NetRatel configuration](/docs/identity/oidc/#configure-the-supplied-compose-bundle), then sign out and sign in again. Check the [shared verification steps](/docs/identity/oidc/#verify-sign-in-and-access) with an administrator and a scoped operator. Repeat independently for production.
 
-If the administrator can sign in but **MCP Policies** returns 403, use the [current-release diagnosis](/docs/identity/oidc/#mcp-policies-returns-403-despite-administrator-access). Browser groups do not configure a separate [HTTP MCP consumer](/docs/integrations/http-mcp/).
+If the administrator can sign in but **MCP Policies** returns 403, check the [browser account's effective access](/docs/identity/oidc/#mcp-policies-returns-403-despite-administrator-access). Browser groups don't configure a separate [HTTP MCP consumer](/docs/integrations/http-mcp/).
 
 These are source-reviewed instructions and an illustrative expression; they do not report a live test of your Authentik deployment.

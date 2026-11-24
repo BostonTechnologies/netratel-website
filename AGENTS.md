@@ -10,11 +10,11 @@ Do not commit credentials, environment files, generated output or private screen
 
 ## Verify product facts
 
-`src/version.json` records the documented product version, tag and source commit. Verify behavior against that tag before changing commands, configuration, defaults or platform support. A later `main` implementation is not proof that a feature exists in the documented release.
+`src/version.json` records internal review provenance for the stable source and separately reviewed preview features. Verify behavior against the appropriate tag before changing commands, configuration, defaults or platform support. A later `main` implementation is not proof that a feature exists in a published release. Label preview availability and incomplete execution paths plainly, without adding product version numbers to public prose.
 
 Prefer release source, schemas, published artifacts and actual help output when repository prose disagrees. Make exact platform and runtime requirements clear. Distinguish verified execution from source review. Never describe an example as tested unless it was run.
 
-Bump the documentation version only after reviewing the target release and updating affected pages together. Do not use the website package version as the product version. The manual `check:release` command reports drift and does not rewrite content or open issues.
+Update review provenance after checking the relevant source and affected pages. Keep feature documentation versionless. The homepage reads the latest stable GitHub release at runtime and links to that release. Download links use the same response. Do not add fixed product tags, dated release claims, or a documentation version badge to public pages. The manual `check:release` command reports source-review drift and does not rewrite content or open issues.
 
 ## Write for the reader
 

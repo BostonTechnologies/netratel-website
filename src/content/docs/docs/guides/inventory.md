@@ -3,7 +3,7 @@ title: Read inventory and telemetry
 description: Find a computer, inspect its current evidence and understand when a value is stale.
 ---
 
-Use **Estate Management → Clients** at `/clients` to find computers across the tenants you can access. Client identity, connectivity and telemetry describe different things: a saved client record can exist while its computer is offline.
+Use **Fleet → Clients** at `/clients` to find computers across the tenants you can access. Client identity, connectivity and telemetry describe different things: a saved client record can exist while its computer is offline.
 
 ## Find the right computer
 
@@ -30,7 +30,7 @@ Open **Services** for Windows services or Linux systemd units. Search by service
 ## Inspect installed software
 
 Choose **Software Inventory** on a client card for its saved installed packages,
-collection progress and changes. **Estate Management → Software Inventory** adds
+collection progress and changes. **Fleet → Installed Software** adds
 tenant-wide software/version prevalence, installation filters, device coverage
 and CSV export. Updated Windows and Linux clients collect supported package
 metadata; macOS software inventory is unsupported.
@@ -41,8 +41,8 @@ collections and live telemetry have separate timestamps and collection paths.
 
 ## Turn observations into alerts
 
-[Monitoring rules](/docs/guides/monitoring/) evaluate CPU, disk free space and explicitly selected services. Memory is displayed as telemetry in this release, but is not a monitoring rule type. A rule can also raise a grouped alert when its selected clients go offline.
+[Monitoring rules](/docs/guides/monitoring/) evaluate CPU, disk free space and explicitly selected services. Memory is available in telemetry and retained history, but isn't a monitoring rule type. A rule can also raise a grouped alert when its selected clients go offline.
 
 For automated inspection, use the [CLI](/docs/reference/cli/) or [HTTP MCP](/docs/integrations/http-mcp/) with the tenant ID and registered agent ID returned by discovery. Display names are labels, not API target identifiers.
 
-[v0.1.3 client reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/client/CLIENT.md) · [Services reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/operations/SERVICES.md)
+[Native client reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/client/CLIENT.md) · [Services reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/operations/SERVICES.md)

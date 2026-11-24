@@ -29,13 +29,13 @@ An illustrative token fragment is:
 
 For this example, set `OIDC_ADMIN_GROUP_ID=netratel-test-instance-admins` in the test deployment. If the provider emits UUIDs or full group paths, configure that exact emitted value instead. Ensure ordinary users do not receive the administrator value. Provider-side sign-in permission is separate from this claim.
 
-If the provider emits roles under nested objects or a custom claim, do not assume NetRatel discovers or flattens them. Confirm the current [application claim behavior](/docs/identity/oidc/#configure-the-supplied-compose-bundle). Avoid a provider `Operator` role/group value for ordinary operators in v0.1.3 because it grants installation-wide authority in that release.
+If the provider emits roles under nested objects or a custom claim, don't assume NetRatel discovers or flattens them. Confirm the [application claim behavior](/docs/identity/oidc/#configure-the-supplied-compose-bundle). Do not emit a provider `Operator` role/group value for ordinary operators. The API recognizes that existing mapping as installation-wide authority.
 
 ## Assign the catalog roles
 
 Use a separate provider group for each intended responsibility and environment where useful. Record its trusted issuer, stable group value, intended [NetRatel role](/docs/identity/users-and-tenants/#choose-a-role) and tenant/instance scope using the [mapping plan](/docs/identity/oidc/providers/#what-a-group-to-role-mapping-needs).
 
-In v0.1.3, arbitrary group/role claim values do not automatically become catalog-role assignments. An authorized administrator must save the role and scope for each resolved OIDC principal through [the assignment API](/docs/identity/oidc/#assign-application-roles-to-an-oidc-user). Group removal does not delete that separate assignment; review both sides of access changes. [#478](https://github.com/BostonTechnologies/netratel/issues/478) tracks configurable mapping and browser administration.
+Arbitrary group/role claim values don't automatically become catalog-role assignments. In **Admin → Access**, an authorized administrator selects the resolved OIDC principal by issuer and subject, then saves the intended role and scope. The [assignment API](/docs/identity/oidc/#assign-application-roles-to-an-oidc-user) supports the same explicit assignment workflow. Group removal doesn't delete a separately saved assignment. Review both sides of access changes. [#478](https://github.com/BostonTechnologies/netratel/issues/478) tracks configurable provider-to-role mapping.
 
 ## Verify with two users
 

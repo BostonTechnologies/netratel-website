@@ -100,6 +100,10 @@ for (const page of pages) {
   }
   if (!/<title>\s*[^<]+<\/title>/i.test(html)) problems.add(`${routeFor(page)}: missing page title.`);
   if (!elements.some(({ tag }) => tag === 'main')) problems.add(`${routeFor(page)}: missing main content.`);
+  if (/BostonTechnologies\/netratel\/(?:blob\/v|releases\/(?:tag|download)\/v)\d+\.\d+\.\d+/i.test(html) ||
+      /(?:NetRatel|Documentation for|New in)\s+v?\d+\.\d+\.\d+/i.test(textOnly(html))) {
+    problems.add(`${routeFor(page)}: hardcoded product release reference. Use the automatic release links or versionless feature prose.`);
+  }
   parsed.set(page, { html, elements, ids });
 }
 

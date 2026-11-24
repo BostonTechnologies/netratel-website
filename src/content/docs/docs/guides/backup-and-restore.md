@@ -12,11 +12,14 @@ A NetRatel backup is a matching set of application data and cryptographic materi
 | PostgreSQL | Accounts, tenants, configuration, work history and durable application records. |
 | API bootstrap state | Instance lifecycle, setup continuity and recovery information. |
 | Data Protection key ring | Protected application state, credentials, inputs and session material. |
+| Key-ring wrapping certificates and passwords, when configured | Access to encrypted key descriptors, including older certificates needed by retained backups. |
 | Native-agent signing key | The instance's agent-token signing identity. |
 | Application and client-artifact storage | Uploaded artifacts and client packs used by the instance. |
 | Deployment configuration and secret references | Image versions, endpoints, mounts and the settings needed to recreate the stack. |
 
 The supplied Compose bundle uses `postgres-data`, `api-data` and `web-keys` named volumes, plus an externally mounted agent signing key. Preserve the actual volume names and key path from your deployment.
+
+For the tenant vault, keep the database, API key ring and wrapping material together as a recovery set. External providers retain their own secret values and history. Restore those through the provider's recovery process, including any versions referenced by saved jobs. See [Local storage and key-ring recovery](/docs/integrations/secret-providers/local-encrypted-storage/).
 
 ## Create a recovery point
 
@@ -36,4 +39,4 @@ Verify that the instance reports **Ready**, the expected accounts and tenants ex
 
 An unexpected **Recovery** state usually means an existing database, bootstrap marker or key set is missing or inconsistent. Restore the matching state instead of repeating first-run setup.
 
-[v0.1.3 persistent-state reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/deployment/CONFIGURATION.md#required-persistent-state) · [Recovery behaviour](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/deployment/FIRST_RUN_SETUP.md)
+[Persistent-state reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/deployment/CONFIGURATION.md#required-persistent-state) · [Recovery behaviour](https://github.com/BostonTechnologies/netratel/blob/main/docs/deployment/FIRST_RUN_SETUP.md)

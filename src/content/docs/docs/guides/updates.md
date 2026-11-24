@@ -17,7 +17,7 @@ Keep the existing persistent volumes and signing material. An upgraded installat
 
 ## Import a client pack
 
-Open **Agent Installers & Updates** at `/clients/mgmt`, then **GitHub releases**. Import the desired complete client pack. NetRatel verifies the publication record and checksums before activating the local pack.
+Open **Fleet → Install & Update** at `/clients/mgmt`, then **GitHub releases**. Import the desired complete client pack. NetRatel verifies the publication record and checksums before activating the local pack.
 
 Open **Local imports** to inspect downloaded packs, source checks and their
 approval, retry/cancel or cleanup state. This tab remains available independently
@@ -43,4 +43,4 @@ Instance-wide automation starts off. Administrators can enable 12-hour or 24-hou
 
 **Check now** schedules a check using the saved policy. Clients fetch approved updates from their NetRatel instance and do not need direct access to GitHub.
 
-[v0.1.3 upgrade guidance](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/deployment/SELF_HOSTING.md#6-restart-upgrade-and-troubleshoot) · [Client release import](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/client/CLIENT.md#release-import-and-instance-automation)
+[Upgrade guidance](https://github.com/BostonTechnologies/netratel/blob/main/docs/deployment/SELF_HOSTING.md#6-restart-upgrade-and-troubleshoot) · [Client release import](https://github.com/BostonTechnologies/netratel/blob/main/docs/client/CLIENT.md#release-import-and-instance-automation)

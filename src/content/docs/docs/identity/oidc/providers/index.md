@@ -24,6 +24,6 @@ Record the complete relationship, not just matching names:
 
 The catalog applies regardless of provider. Create groups only for roles you use; a group name is not a permission grant.
 
-In the documented v0.1.3 release, one dedicated administrator group can be selected through `OIDC_ADMIN_GROUP_ID`. Other application roles use explicit principal assignments through the [access-administration API](/docs/identity/oidc/#assign-application-roles-to-an-oidc-user). This is not automatic group synchronization: changing a provider group does not remove a separately saved application assignment. Administrators must review both when changing access.
+Select one dedicated administrator group through `OIDC_ADMIN_GROUP_ID`. Assign other application roles to the resolved OIDC principal in **Admin → Access**, or use the [access-administration API](/docs/identity/oidc/#assign-application-roles-to-an-oidc-user). Changing a provider group doesn't remove a separately saved application assignment. Review both when changing access.
 
-[NetRatel #478](https://github.com/BostonTechnologies/netratel/issues/478) tracks configurable provider-to-role mappings and the complete OIDC browser administration workflow. Provider-specific instructions describe current release behavior and do not claim that this correction is already available.
+[NetRatel #478](https://github.com/BostonTechnologies/netratel/issues/478) tracks configurable provider-to-role mappings. The browser editor manages explicit assignments. It doesn't automatically synchronize arbitrary provider groups.

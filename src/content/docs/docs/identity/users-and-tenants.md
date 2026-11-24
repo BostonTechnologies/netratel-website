@@ -14,7 +14,11 @@ A tenant groups the systems an operator is allowed to manage. Assign a role and 
 5. Select the local user, choose a role and select **Add**.
 6. Confirm the saved role and scope in **Assignments**. Ask the operator to open a permitted tenant and read its clients.
 
-The v0.1.3 access page lists local accounts. OIDC accounts have durable principal IDs too, but their assignments currently use the authenticated `/api/v2/access` administration API. Follow [Assign application roles to an OIDC user](/docs/identity/oidc/#assign-application-roles-to-an-oidc-user) for the exact requests and readback. Matching an email address does not identify or link an OIDC account; its issuer and subject do.
+## Add an OIDC operator
+
+Have the person sign in through the provider, then open **Admin → Access**. Select the intended scope in **Manage tenant**, choose the person under **OIDC users**, and verify the issuer and subject before adding a role. Confirm the saved role and scope under **Assignments**.
+
+Tenant administrators see OIDC principals already assigned to their tenant. An instance administrator can make the first assignment for a newly resolved principal. Follow [Assign application roles to an OIDC user](/docs/identity/oidc/#assign-application-roles-to-an-oidc-user) for the browser steps and API routes. Matching an email address doesn't identify or link an OIDC account.
 
 ## Choose a role
 
@@ -37,7 +41,7 @@ Inspect the role's actual permissions before assigning it. Existing and custom r
 
 These are NetRatel application roles, not automatically recognized identity-provider roles or group names. A provider's application-access policy controls sign-in; [OIDC configuration](/docs/identity/oidc/#choose-who-can-sign-in-and-what-they-can-do) explains claims and explicit application assignments. Follow the [provider setup guides](/docs/identity/oidc/providers/) for the provider's group and role controls.
 
-Assign `InstanceAdministrator` at **Instance-wide** scope for installation administration. `Operator` is an operational role within its assigned scope. The `IntegrationAdministrator` role includes `mcp.policy.admin` as well as integration management; it does not grant every installation permission. Verify the [MCP Policies access check](/docs/identity/oidc/#mcp-policies-returns-403-despite-administrator-access) when using v0.1.3 with OIDC.
+Assign `InstanceAdministrator` at **Instance-wide** scope for installation administration. `Operator` is an operational role within its assigned scope. The `IntegrationAdministrator` role includes `mcp.policy.admin` as well as integration management. It doesn't grant every installation permission. The [MCP Policies workspace](/docs/integrations/operator-policies/) checks this application authority for browser users.
 
 Custom roles use the same permission catalog. The person creating or assigning access can only delegate authority they hold in that scope. NetRatel prevents removal of the last instance administrator.
 
@@ -49,4 +53,4 @@ An integration credential inherits a ceiling from its owner's current access. It
 
 [MCP operator policies](/docs/integrations/operator-policies/) add operation and target restrictions. An account role, credential grant and matching policy each have a separate job; adding a role does not automatically allow every MCP action.
 
-[Role and permission reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/operations/rbac.md)
+[Role and permission reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/operations/rbac.md)

@@ -2,9 +2,11 @@
 
 The NetRatel product home and public documentation, built with Astro and Starlight. [BostonTechnologies/netratel-website](https://github.com/BostonTechnologies/netratel-website) is the canonical source repository. The published site is managed through [ChatGPT Sites](https://chatgpt.com/space/sites).
 
-**Live website:** [netratel.hello43031.chatgpt.site](https://netratel.hello43031.chatgpt.site)
+**Live website:** [netratel.bostec.co.za](https://netratel.bostec.co.za)
 
-Documentation targets the release recorded in [`src/version.json`](src/version.json). Change that manifest only after reviewing the corresponding product release. It records the product tag, source commit and review date independently of the website package version.
+Public feature documentation is versionless. [`src/version.json`](src/version.json) retains internal review provenance, including separately reviewed preview capabilities. Change that record after checking the corresponding source, independently of the website package version.
+
+The homepage badge fetches GitHub's latest stable release when the page opens and links to that exact release. The downloads page resolves matching assets from the same endpoint. Drafts, prereleases and prerelease-shaped tags are rejected. If GitHub is unavailable or JavaScript is disabled, the existing links open GitHub's latest stable release without displaying a stale version. No token or scheduled rebuild is needed.
 
 ## Local development
 
@@ -32,9 +34,9 @@ The live development server does not produce the complete production search inde
 | `npm ci` | Install exact dependencies from the lockfile |
 | `npm run watch` | Start Astro's live source server |
 | `npm run build` | Generate the static website in `dist/` |
-| `npm run check` | Check built pages, local links, anchors, images and search files |
+| `npm run check` | Check built pages, local links, anchors, images, search and stable-release filtering |
 | `npm run dev` or `npm run preview` | Serve the existing production build |
-| `npm run check:release` | Compare the documented version with the newest stable GitHub release |
+| `npm run check:release` | Compare internal source-review provenance with the newest stable GitHub release |
 
 The release check reads GitHub and changes nothing. It exits with code 1 for version drift and 2 when it cannot establish the release state. Set `GITHUB_TOKEN` or `GH_TOKEN` in the shell if an authenticated GitHub read is needed. The script never prints the token.
 
@@ -45,7 +47,7 @@ src/content/docs/docs/   Task-based documentation at /docs/
 src/pages/              Product and other custom pages
 src/components/         Shared navigation and Starlight overrides
 src/styles/             Product and documentation styles
-src/version.json        Documented NetRatel release and source identity
+src/version.json        Internal source-review provenance, not public release text
 public/brand/           Boston Technologies / NetRatel branding
 scripts/                Lightweight build and release checks
 .openai/hosting.json    Existing ChatGPT Site identity and static output directory

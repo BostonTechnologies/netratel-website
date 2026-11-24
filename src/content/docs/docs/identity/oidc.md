@@ -62,7 +62,9 @@ The bundle maps these values to API and Web. In a custom stack, use the complete
 
 `NETRATEL_AUTHENTICATION_MODE` is an input to the supplied Compose bundle; a custom stack must map it to `Authentication__Mode`.
 
-In v0.1.3, `OIDC_ADMIN_GROUP_ID` selects one provider `groups` claim value for installation-wide administration. It is not a general group-to-role mapping table. Use a dedicated administrator group, keep ordinary sign-in users out of it, and leave it unset if you manage all access through explicit application assignments. The API also treats a provider `Operator` role/group claim as installation-wide authority in this release; do not emit it for ordinary operators. Use explicit scoped assignments for those people.
+`OIDC_ADMIN_GROUP_ID` selects one provider `groups` claim value for installation-wide administration. It isn't a general group-to-role mapping table. Use a dedicated administrator group, keep ordinary sign-in users out of it, and leave it unset if you manage all access through explicit application assignments.
+
+The API also recognizes an existing provider `Operator` role/group mapping as installation-wide authority. Do not emit that value for ordinary operators. Give those users explicit scoped application assignments instead.
 
 Recreate API and Web using your complete deployment command. For the basic image bundle:
 
@@ -78,9 +80,19 @@ A browser-access group and an MCP-consumer group have different purposes. Member
 
 ## Assign application roles to an OIDC user
 
-In v0.1.3, **Admin → Access** lists local accounts. OIDC users have durable application principal IDs, but their role assignments use the authenticated access-administration API. Configurable per-role provider mappings and a complete OIDC browser editor are tracked in [NetRatel #478](https://github.com/BostonTechnologies/netratel/issues/478); creating similarly named provider groups alone does not enable them.
+**Admin → Access** manages OIDC and local users. Have the person complete OIDC sign-in first so NetRatel can resolve the validated issuer and subject to a durable application principal.
 
-An authorized administrator can use the existing API as follows. Run these requests against the **API origin**, with an API client authenticated for that installation. Browser cookies alone are not API bearer credentials.
+1. Open `/admin/access` with access-administration authority.
+2. Select the intended scope in **Manage tenant**. Instance administrators can also select **Instance-wide**.
+3. Under **OIDC users**, select the person's subject and verify the displayed issuer.
+4. Choose **Role** and select **Add**.
+5. Check the saved role and scope under **Assignments**, then ask the person to open a permitted tenant.
+
+Tenant administrators can see OIDC principals already assigned to their tenant. Use an instance administrator for a first assignment that isn't visible in that tenant's list. Matching email addresses don't link identities.
+
+Provider groups other than the dedicated administrator mapping don't automatically create catalog-role assignments. Configurable provider-to-role mapping is tracked separately in [NetRatel #478](https://github.com/BostonTechnologies/netratel/issues/478). Review saved application assignments when provider membership changes.
+
+For automation, an authorized API client can use these routes against the API origin. Browser cookies alone are not API bearer credentials.
 
 | Action | Request | What to use |
 | --- | --- | --- |
@@ -92,7 +104,7 @@ An authorized administrator can use the existing API as follows. Run these reque
 
 For an instance-administrator assignment, use the saved `InstanceAdministrator` role ID with `"tenantId": null`. For a tenant Operator, use the saved `Operator` role ID and that tenant's numeric ID. The caller must hold authority to make the assignment; users cannot grant themselves access. See [users, roles and tenants](/docs/identity/users-and-tenants/) for the role descriptions.
 
-Some v0.1.3 provider-admitted administrator sessions return `null` for `principalId` in the self summary. Do not substitute an email, provider subject or invented ID in the assignment URL. This identity-discovery gap is also part of [#478](https://github.com/BostonTechnologies/netratel/issues/478); the API procedure requires an actual resolved NetRatel principal ID.
+Use the resolved NetRatel `principalId` in assignment URLs. An email address or provider subject alone isn't that identifier.
 
 Keep an existing working administrator available while changing mappings or assignments. Confirm the replacement access before removing the old assignment or provider membership.
 
@@ -109,9 +121,9 @@ Repeat these checks independently for test and production. In Hybrid, check the 
 
 ### MCP Policies returns 403 despite administrator access
 
-The v0.1.3 OIDC administrator path also checks the OAuth scope `netratel.mcp.admin` on the MCP policy-administration route. A session can therefore report instance-administrator authority yet receive `operator_policy_request_failed, HTTP 403` at `/admin/operator-policies`.
+The browser policy workspace uses the signed-in account's application authority. An OIDC instance administrator doesn't need a separate MCP-consumer scope to open it. Delegated MCP credentials retain their own scopes and policies.
 
-The [browser authorization correction in #478](https://github.com/BostonTechnologies/netratel/issues/478) tracks this inconsistency. It does not mean that Local, OIDC or Hybrid is a different kind of login, and adding every user to a broad provider group is not a remedy. Verify the actual access result, token scope names and deployed version; report the mismatch without posting a raw token. A documentation update does not change the installed authorization code.
+If the screen returns 403, check the account's current `mcp.policy.admin` permission and scope, the configured administrator-group claim, and the authenticated `/api/v2/access/self` result. Confirm API and Web use matching images from the selected release. Report a permission mismatch with the route and safe error reference, without posting a raw token.
 
 ## Resolve common problems
 
@@ -126,4 +138,4 @@ The [browser authorization correction in #478](https://github.com/BostonTechnolo
 
 Use [Hybrid sign-in](/docs/identity/hybrid/) when you also want local accounts available. Matching email addresses do not link Local and OIDC identities.
 
-[OIDC configuration reference](https://github.com/BostonTechnologies/netratel/blob/v0.1.3/docs/deployment/CONFIGURATION.md#interactive-browser-authentication)
+[OIDC configuration reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/deployment/CONFIGURATION.md#interactive-browser-authentication)
