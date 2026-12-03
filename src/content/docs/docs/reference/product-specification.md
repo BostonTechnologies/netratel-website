@@ -54,7 +54,7 @@ Inventory records supported package metadata. It does not install software, coll
 
 The preview tenant vault supports [Local encrypted storage](/docs/integrations/secret-providers/local-encrypted-storage/), [Azure Key Vault](/docs/integrations/secret-providers/azure-key-vault/), [OpenBao KV v2](/docs/integrations/secret-providers/openbao/) and [Infisical](/docs/integrations/secret-providers/infisical/). External connections can read existing values without copying them into Local storage. Provider permissions determine whether NetRatel can also create, change or delete upstream entries.
 
-Bash and PowerShell jobs can use protected provider inputs. Each run selects exact secret versions at its first physical dispatch. Saved credential profiles record approved accounts and clients, but account switching for jobs and terminals isn't implemented. [Set up secrets and credential profiles](/docs/guides/secrets-and-credentials/) explains the controls and execution behavior.
+Bash and PowerShell jobs can use protected provider inputs. Each run selects exact secret versions at its first physical dispatch. Saved credential profiles scope accounts to approved Clients. Eligible preview builds support job **Run as** and terminal account switching using the matching permissions and native Client support. [Set up secrets and credential profiles](/docs/guides/secrets-and-credentials/) explains the controls and execution behavior.
 
 ## Integrations and AI
 

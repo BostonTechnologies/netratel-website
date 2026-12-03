@@ -12,6 +12,18 @@
       "sourceRef": "v0.1.7-beta.1",
       "sourceCommit": "b8a3722fde83da9744c8f49a24230a827a43a226",
       "status": "Preview. Saved-account execution and terminal handover are not implemented. Standard Compose shares an API/Web key ring, but Web does not configure certificate unwrapping. The enrollment guide excludes that deployment until a supported change is available."
+    },
+    {
+      "topic": "Synthetic sensors, incident delivery and bounded workspaces",
+      "sourceRef": "v0.1.7-beta.24",
+      "sourceCommit": "e3fd75ccc0280f0e5b23c1a21559acfab6ae5df9",
+      "status": "Preview sensors, retained polling history, flow routing and run/requests review. Production HTTP MCP capabilities/status and get rechecked 2026-12-03; 36 tools, 318 operations, digest af36f17cdcc2c6a816e7bba781e27cc745b68db9d9f33208f0c72e62b05e7b95."
+    },
+    {
+      "topic": "Credential target review, saved accounts, policy editor and Remote Support V3",
+      "sourceRef": "v0.1.7-beta.26",
+      "sourceCommit": "123f9d223140b6c9b0f3b52d33068b07414da779",
+      "status": "Credential target review and separately consented V3 control reviewed against tagged source; V3 is an opt-in Windows canary. Saved-account execution described in the tagged CLI guide. Runtime and WAN acceptance remain pending."
     }
   ]
 }

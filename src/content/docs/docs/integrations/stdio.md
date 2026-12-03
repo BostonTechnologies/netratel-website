@@ -92,3 +92,5 @@ If direct stdio rejects a credential, check that it has API purpose. If the brid
 The Windows package also includes a protected launcher for existing DPAPI credentials. Use the [Windows migration procedure](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/http-mcp-bridge.md#retain-an-existing-windows-dpapi-credential) when retaining an encrypted credential from another launcher.
 
 [Tooling configuration reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/configuration.md)
+
+See [Agent downloads and onboarding](/docs/integrations/agents/) for the portable skills and specialist definitions.

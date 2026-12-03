@@ -35,3 +35,11 @@ jobs:
         run: npm run build
       - name: Check pages and local references
         run: npm run check
+      - name: Save verified static build for Sites synchronization
+        uses: actions/upload-artifact@v4
+        with:
+          name: netratel-website-${{ github.sha }}
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

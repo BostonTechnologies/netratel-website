@@ -11,9 +11,10 @@
     "dev": "node scripts/astro.mjs preview",
     "build": "node scripts/astro.mjs build",
     "preview": "node scripts/astro.mjs preview",
-    "check": "node scripts/check-site.mjs && node scripts/check-latest-release.mjs",
+    "check": "node scripts/check-site.mjs && node scripts/check-latest-release.mjs && python3 agent-bundles/verify_bundles.py --output dist/downloads/agents",
     "check:release": "node scripts/check-release.mjs",
-    "watch": "node scripts/astro.mjs dev"
+    "watch": "node scripts/astro.mjs dev",
+    "prebuild": "python3 agent-bundles/build_bundles.py --output public/downloads/agents"
   },
   "dependencies": {
     "astro": "6.2.0",

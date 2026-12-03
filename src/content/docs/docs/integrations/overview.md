@@ -47,3 +47,5 @@ Authentication tells you which connection is in use. [Credential grants](/docs/i
 For actions that return a preview, review it before confirming. After submission, follow the returned task or operation ID until it reports an outcome; a queued response means work has been accepted, not completed.
 
 [CLI and interface reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/CLI_AND_MCP.md)
+
+[Agent downloads and onboarding](/docs/integrations/agents/) includes the supported installation layouts and a scoped first read.

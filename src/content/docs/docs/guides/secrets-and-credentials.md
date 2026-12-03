@@ -94,8 +94,8 @@ The agent delivers provider values through a private standard-input pipe and reg
 
 A credential profile records an account, secret references and the exact clients where that account is approved. The profile editor supports Windows password accounts and Unix privileged local accounts.
 
-:::note[Account switching]
-You can save and manage these profiles. Launching a job or terminal as a saved account, job **Run as** admission and terminal account handover aren't available yet. Jobs and default terminals report the observed client service account. Supplying a secret input doesn't change that account.
+:::note[Account switching preview]
+On supported preview builds, select **Run as** in the job's **Execution** tab or use the account picker in an eligible terminal. Configure the job and terminal defaults independently in **Edit client**. Use a profile explicitly approved for the Client and operation. The operator needs the corresponding Run as access and `secret.use`. A protected job input supplies a value to the job and leaves the execution account unchanged.
 :::
 
 1. In **Secrets & credentials**, select **Credentials**.
@@ -139,6 +139,11 @@ id -u automation
 ```
 
 Replace `automation` with the username. Copy the number into **Approved account UID** and check that it identifies the intended account on every allowed client.
+
+
+### Run as a saved account
+
+Windows uses native logon rights appropriate to a job or interactive terminal. Unix privileged-local mode requires a root-run Client with native execution support and a local account with the required group access. Choose a login-capable account for an interactive terminal. Launch a small authorized test and verify the reported account. A failed terminal account switch leaves the original session available. Use a supported deployment topology for the Web/API key-ring setup.
 
 ## Rotate a connection or a secret
 
