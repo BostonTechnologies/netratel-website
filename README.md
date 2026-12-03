@@ -10,7 +10,7 @@ The homepage badge fetches GitHub's latest stable release when the page opens an
 
 ## Local development
 
-Use Node.js 22.12 or later and npm. Install the locked dependencies:
+Use Node.js 22.12 or later, npm and Python 3.11 or later. The build generates three agent packages and SHA256SUMS in `public/downloads/agents/`; the check validates the copies served from `dist/`. Install the locked dependencies:
 
 ```bash
 npm ci
