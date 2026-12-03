@@ -20,7 +20,7 @@ Choose **Inspect** to open the policy dialog. It shows the selected identity, ta
 ## Change the allowed bounds
 
 1. Inspect the current policy and its version.
-2. Select **Edit** and change only the required operations, targets, paths, limits or expiry.
+2. Select **Edit** and change only the required scope. On preview builds, the revised editor groups settings into **Identity**, **Targets**, **Operations**, **Execution identity** and **Review**. In **Targets**, stage exact Clients or tags and review their intersection. In **Operations**, check the current catalogue selection and any future operation intent.
 3. Choose **Preview exact change**.
 4. Read the complete proposed result, acknowledge the review and confirm.
 5. Check the saved version and audit readback.

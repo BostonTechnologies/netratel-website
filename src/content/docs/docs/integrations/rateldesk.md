@@ -61,3 +61,5 @@ Netclaw connections, unrelated API/MCP credentials and existing business history
 [System pairing reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/rateldesk-pairing.md)
 
 [NetRatel request-definition contract](https://github.com/BostonTechnologies/netratel/blob/main/src/NetRatel/NetRatel.API/Endpoints/Internal/InternalEndpoints.Authoring.cs) · [RatelDesk request builder](https://github.com/BostonTechnologies/rateldesk/blob/487052fab83d8d81cb41ae5b073fd75ab61e42ae/src/HelpDesk.NewWeb/Components/Pages/Admin/Requests/RequestFormBuilder.razor)
+
+See [RatelDesk incident delivery](/docs/guides/incident-delivery/) for verified support groups and failed-delivery review.

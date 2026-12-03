@@ -24,8 +24,9 @@ Complete [HTTP MCP host setup](/docs/integrations/http-mcp/) first, then:
 2. Under **Server access**, select the required instance permissions. **Discover MCP capabilities** (`mcp.discovery.read`) supports discovery and authentication-status checks.
 3. Under **Tenant access**, choose **Add tenant**, select the tenant by name and ID, and select its permissions. Repeat only for the tenants this connection needs.
 4. Under **Policies**, review one base policy per tenant and the separate Server access base. Choose **Read only**, **All access** within the selected grants, or narrower operation families and limits.
-5. Review the connection, expiry, all grants and policy bounds. Explicitly approve creation.
-6. Store the one-time secret in the consumer's protected configuration and choose **I stored the secret** within five minutes.
+5. In builds with **Target scope**, open it on the tenant policy to select exact Clients, matching tags, or their intersection. Review paths and operation limits as applicable.
+6. Review the connection, exact expiry, all grants, targets and policy bounds. Explicitly approve creation. The approved policies and credential are saved together before secret delivery.
+7. Store the one-time secret in the consumer's protected configuration and choose **I stored the secret** within five minutes.
 
 New setup saves the credential and approved base policies together. Policy expiry cannot exceed credential expiry. Creating or changing policies requires the corresponding policy-administration authority.
 
