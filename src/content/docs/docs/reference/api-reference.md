@@ -9,4 +9,4 @@ For an MCP consumer, list native tools after connecting. Call `netratel_capabili
 
 If a client caches a different catalog, reconnect it through its supported controls and compare the loaded tools again. Use the selected server's return values and the actual operation's receipt as evidence of execution.
 
-[HTTP MCP](/docs/integrations/http-mcp/) · [Agent downloads and onboarding](/docs/integrations/agents/)
+[MCP tool catalog](/docs/integrations/mcp-tools/) · [HTTP MCP](/docs/integrations/http-mcp/) · [Agent downloads and onboarding](/docs/integrations/agents/)

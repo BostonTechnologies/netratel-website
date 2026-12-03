@@ -70,7 +70,7 @@ export default defineConfig({
         item('Infisical', 'integrations/secret-providers/infisical'),
       ] },
       { label: 'Integrations & AI', collapsed: true, items: [
-        item('Choose an integration', 'integrations/overview'), item('Agent downloads and onboarding', 'integrations/agents'), item('Integration credentials', 'integrations/credentials'),
+        item('Choose an integration', 'integrations/overview'), item('Agent downloads and onboarding', 'integrations/agents'), item('MCP tool catalog', 'integrations/mcp-tools'), item('Integration credentials', 'integrations/credentials'),
         item('HTTP MCP', 'integrations/http-mcp'), item('stdio MCP', 'integrations/stdio'),
         item('Operator policies', 'integrations/operator-policies'), item('Netclaw & AI Ops', 'integrations/netclaw'), item('RatelDesk', 'integrations/rateldesk'),
       ] },
