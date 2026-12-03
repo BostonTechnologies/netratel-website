@@ -42,3 +42,5 @@ A published version is immutable. After changing a connector, choose **Use updat
 Flows support a bounded path through supported nodes. For scheduled command execution, use [Jobs](/docs/guides/jobs/).
 
 [Flow reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/operations/FLOWS.md)
+
+Follow [RatelDesk incident delivery](/docs/guides/incident-delivery/) to verify a queue, preview a route or reconcile a failed delivery.

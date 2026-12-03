@@ -89,3 +89,5 @@ After the client initializes and lists tools, call `netratel_auth` with `{"opera
 | Service cannot reach the API | Host service identity, selected API URL, DNS and TLS. |
 
 [Detailed host settings](https://github.com/BostonTechnologies/netratel/blob/main/docs/mcp-http/configuration.md) · [Host recovery and storage](https://github.com/BostonTechnologies/netratel/blob/main/docs/mcp-http/hosting-reference.md)
+
+For client setup and the downloadable skill and agent packages, see [Agent downloads and onboarding](/docs/integrations/agents/).

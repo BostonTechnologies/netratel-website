@@ -47,3 +47,5 @@ successful flow alone does not establish that a ticket was created.
 Reading or deleting an item under **Notifications** does not acknowledge or resolve its monitoring occurrence.
 
 [Monitoring reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/operations/MONITORING.md)
+
+For a connected computer, use [Live telemetry](/docs/guides/live-telemetry/). For a retained range, use [Historical metrics](/docs/guides/historical-metrics/). For reachability and endpoint latency, use [Synthetic sensors](/docs/guides/sensors/).

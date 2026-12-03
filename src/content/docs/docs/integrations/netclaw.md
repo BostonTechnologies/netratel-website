@@ -82,3 +82,5 @@ Use one NetRatel API replica for interactive Netclaw chat. Approval responses an
 If a turn shows **Outcome unconfirmed**, choose **Recover session** to read the saved remote history. Recovery does not resend the question. Review any pending approval and its exact proposed action before responding.
 
 [AI Ops reference](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/netclaw-ai-operations.md) · [Netclaw credential and isolation setup](https://github.com/BostonTechnologies/netratel/blob/main/docs/integrations/netclaw-http-mcp.md)
+
+See [Agent downloads and onboarding](/docs/integrations/agents/) for the NetRatel skills and native NetClaw subagent definitions.

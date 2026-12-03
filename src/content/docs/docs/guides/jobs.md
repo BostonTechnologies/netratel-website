@@ -124,3 +124,5 @@ If a schedule reports that its configuring identity is unavailable, open it with
 
 - [Job execution and target contracts](https://github.com/BostonTechnologies/netratel/blob/e46bdea5f3bfc217c5e1be270018ad910af9f46b/docs/operations/JOBS.md)
 - [Job editor implementation](https://github.com/BostonTechnologies/netratel/blob/e46bdea5f3bfc217c5e1be270018ad910af9f46b/src/NetRatel/NetRatel.Web/Components/Pages/Jobs/JobEditDialog.razor)
+
+See [Job execution targets and request history](/docs/guides/execution-targets/) to review Clients and reconcile per-node outcomes.
